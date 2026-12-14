@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cats-dogs-job
+spec:
+  template:
+    spec:
+      nodeSelector:
+        node-role.kubernetes.io/control-plane: ""
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: background-task
+          image: cats-dogs:2.0
+          imagePullPolicy: Never
+          command:
+            - python
+            - -c
+            - "print('Cats vs Dogs background report generated successfully')"
+      restartPolicy: Never
+  backoffLimit: 2
