@@ -1,0 +1,38 @@
+name: Node Application CI
+
+on:
+  push:
+    paths:
+      - 'node-app/**'
+      - '.github/workflows/node-ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'node-app/**'
+      - '.github/workflows/node-ci.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: node-app
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Check application build
+        run: npm run build
+
+      - name: Build Docker image
+        run: docker build -t node-app:ci .
