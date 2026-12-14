@@ -24,7 +24,7 @@ app.get("/", async (req, res) => {
             <html>
             <body style="font-family:Arial;text-align:center;
             background:#e8f5e9;padding:60px;">
-                <h1>DevOps Node.js Application</h1>
+                <h1>Welcome to DevOps Node.js Application</h1>
                 <h2>MongoDB Connected Successfully</h2>
                 <p>Total Visits: ${count}</p>
                 <p>Deployed using Docker Compose</p>
