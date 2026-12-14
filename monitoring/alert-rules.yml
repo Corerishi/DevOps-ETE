@@ -1,0 +1,11 @@
+groups:
+  - name: application-alerts
+    rules:
+      - alert: ApplicationDown
+        expr: up{job="cats-dogs"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Cats vs Dogs application unavailable"
+          description: "Application monitoring target is down."
